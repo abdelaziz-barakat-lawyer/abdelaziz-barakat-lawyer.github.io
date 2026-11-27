@@ -79,3 +79,10 @@ dd small{display:block;color:var(--mut);font-weight:400;font-size:15px}
   .contact{grid-template-columns:1.4fr 1fr;align-items:start}
   .foot{padding-bottom:40px}
 }
+
+.about{display:grid;gap:28px;align-items:center}
+.about-img{margin:0}
+.about-img img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(11,27,51,.15)}
+.about-txt p{color:var(--mut)}
+.about-txt .cta{margin-top:18px}
+@media(min-width:800px){.about{grid-template-columns:5fr 6fr;gap:56px}}
