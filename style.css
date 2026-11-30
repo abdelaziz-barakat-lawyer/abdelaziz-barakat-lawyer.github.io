@@ -88,3 +88,11 @@ dd small{display:block;color:var(--mut);font-weight:400;font-size:15px}
 @media(min-width:800px){.about{grid-template-columns:5fr 6fr;gap:56px}}
 
 html,body{max-width:100%;overflow-x:hidden}img,video{max-width:100%;height:auto}.about>*{min-width:0}
+
+.nav a.nav-current{color:var(--gold2)}
+@media(max-width:759px){
+  html{scroll-padding-top:118px}
+  .top-in{height:auto;min-height:62px;flex-wrap:wrap;padding:8px 0}
+  .nav{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 2px;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .nav a{flex:none}
+}
