@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة المواريث والأصول | الأستاذ عبد العزيز مصطفى بركات</title>
+<meta name="description" content="حاسبة استرشادية للأنصبة الشرعية في الحالات الشائعة، مع توزيع كسور الأصول وقيمتها.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="inheritance-calculator.css?v=1">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚖</span><span>الأستاذ عبد العزيز بركات</span></a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="index.html#about">عن المكتب</a><a href="index.html#areas">مجالات العمل</a><a href="index.html#how">كيف نعمل</a><a href="index.html#lessons">دروس القانون</a><a class="nav-current" href="inheritance-calculator.html" aria-current="page">حاسبة المواريث</a><a href="index.html#contact">التواصل</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="tel:+201102029184">اتصل بنا</a>
+  </div>
+</header>
+
+<main>
+<section class="calc-hero">
+  <div class="wrap">
+    <p class="eyebrow">حاسبة المواريث والأصول</p>
+    <h1>احسب الأنصبة في الحالات الشائعة</h1>
+    <p class="lead">أدخل الورثة والأصل ثم احسب. الحساب العادي يقسم كامل الأصل المدخل كما هو، دون خصم التزامات. ليس إقرارا بأن التركة خالية من الديون أو الوصايا، ولا يُستخدم للتسوية قبل مراجعتها.</p>
+    <p class="legal-disclaimer">الحاسبة أداة مساعدة. المسؤولية عن صحة البيانات المدخلة على من يستخدمها، والنتيجة استرشادية ولا تغني عن رأي محام.</p>
+  </div>
+</section>
+
+<section class="calc-body">
+  <div class="wrap calc-wrap">
+    <div class="quick-actions">
+      <button class="btn btn-navy" type="button" data-action="example">مثال جاهز</button>
+      <button class="btn btn-light" type="button" data-action="reset">مسح</button>
+    </div>
+
+    <form id="inheritance-form" novalidate>
+      <section class="calc-card" aria-labelledby="heirs-title">
+        <h2 id="heirs-title">1. الورثة</h2>
+        <fieldset class="choice-row">
+          <legend>المتوفى</legend>
+          <div class="choice-buttons" role="radiogroup" aria-label="المتوفى">
+            <button type="button" class="choice" data-action="sex" data-value="m" aria-pressed="true">رجل</button>
+            <button type="button" class="choice" data-action="sex" data-value="f" aria-pressed="false">امرأة</button>
+          </div>
+        </fieldset>
+        <div id="heir-fields" class="heir-grid"></div>
+        <p class="consult-note">حالتك محتاجة استشارة إذا كان بين الورثة من لا يظهر في الاختيارات بالأعلى، أو كانت الحالة خاصة. <a href="index.html#contact">تواصل من صفحة التواصل</a></p>
+      </section>
+
+      <section class="calc-card" aria-labelledby="assets-title">
+        <h2 id="assets-title">2. الأصل</h2>
+        <div id="asset-list"></div>
+        <button class="btn btn-light" type="button" data-action="add-asset">إضافة أصل آخر</button>
+        <details class="calc-details">
+          <summary>اختياري: ديون وتجهيز ووصية</summary>
+          <p>اترك هذا القسم مغلقا للحساب على الأصول كما أدخلتها، دون خصم. إن أدخلت التزاما فعليا، يلزم تحديد نقد كافٍ لسداده قبل عرض توزيع صافٍ. أضف أصلا نقديا واختر نوعه من تفاصيل الأصل.</p>
+          <div id="obligation-list"></div>
+          <p>الوصية هنا مبلغ سبق التحقق من نفاذه وحدوده، وليست حسابا لصحتها أو للوصية الواجبة. الوصية بعين محددة أو التسوية من أصل غير نقدي غير مدعومة.</p>
+        </details>
+        <button class="btn btn-gold calc-submit" type="button" data-action="calculate">احسب القسمة</button>
+      </section>
+    </form>
+
+    <details class="calc-details info-details">
+      <summary>كيف تُقسم شقة أو سيارة؟</summary>
+      <h3>الملكية الشائعة</h3>
+      <p>الحصة الشائعة ليست غرفة محددة أو جزءا ماديا من السيارة. لا تختار الحاسبة تصرفا بالنيابة عن الورثة.</p>
+      <ul class="calc-list">
+        <li>بيع الأصل وتقسيم صافي الثمن، بالاتفاق أو بالإجراءات القضائية عند تعذر القسمة العينية (م841 مدني).</li>
+        <li>اتفاق الشركاء على اختصاص وارث بالأصل وتعويض الباقين، مع مراعاة التقييم والإجراءات وحقوق ناقصي الأهلية (م835 و837 مدني).</li>
+        <li>المهايأة: تنظيم الانتفاع بجزء مفرز أو بالتناوب الزمني وفق شروطها وآثارها، وليست نقلا فوريا لحصص الملكية (م846 و847 مدني).</li>
+      </ul>
+    </details>
+
+    <details class="calc-details info-details">
+      <summary>المصادر وحدود الاستخدام</summary>
+      <h3>المصادر</h3>
+      <p>تحسب الأنصبة في الحالات الشائعة وفق مواد قانون المواريث 77 لسنة 1943 الموضحة داخل نتيجة كل حالة، مع الحجب والعول والرد.</p>
+      <ul class="calc-list source-list">
+        <li><a href="https://alhasswalawfirm.com/law-library/law-77-1943" target="_blank" rel="noopener">نص قانون المواريث 77 لسنة 1943، نسخة يعرضها الناشر وفق تعديل 30 ديسمبر 2017</a></li>
+        <li><a href="https://fahmqanon.com/laws/77-1943/10" target="_blank" rel="noopener">المادة 10: أولاد الأم والمشاركة في الثلث</a></li>
+        <li><a href="https://fahmqanon.com/laws/77-1943/4" target="_blank" rel="noopener">المادة 4: ترتيب حقوق التركة</a></li>
+        <li><a href="https://eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf" target="_blank" rel="noopener">القانون المدني، نسخة مستضافة لدى مصلحة الضرائب المصرية</a></li>
+      </ul>
+      <div class="limit-note">
+        <h3>حدود الاستخدام</h3>
+        <p>لا تتحقق الحاسبة من صحة المستندات أو نفاذ الوصية، ولا تقرر القانون واجب التطبيق عند اختلاف الشرائع أو تنازع القوانين. مراجعة اكتمال التعديلات القانونية اللاحقة والمراجعة القانونية النهائية ما زالت جارية، لذلك لا تعتمد النتيجة لإجراء تصرف أو تسوية.</p>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<dialog id="error-dialog" class="calc-dialog error-dialog" aria-labelledby="error-title">
+  <h2 id="error-title">الحساب متوقف</h2>
+  <div id="error-body" role="alert"></div>
+  <button class="btn btn-navy" type="button" data-action="close-error">رجوع لتعديل البيانات</button>
+</dialog>
+
+<dialog id="result-dialog" class="calc-dialog result-dialog" aria-label="النتيجة المختصرة">
+  <button class="btn btn-light" type="button" data-action="close-result">رجوع للمدخلات</button>
+  <div id="result-body"></div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">الأستاذ عبد العزيز مصطفى بركات</p>
+    <p class="foot-small">المحتوى للتوعية العامة ولا يغني عن استشارة قانونية متخصصة.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201102029184" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm4.6 12.3c-.2.6-1.1 1.1-1.6 1.1-.4.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+<script type="module" src="inheritance-calculator.js"></script>
+</body>
+</html>
