@@ -1,0 +1,50 @@
+.calc-hero{background:radial-gradient(900px 420px at 80% -10%,rgba(201,162,74,.22),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:44px 0 52px}
+.calc-hero h1{font-size:clamp(30px,7.4vw,50px);margin-bottom:12px}
+.calc-hero .lead{max-width:760px;margin-bottom:18px}
+.legal-disclaimer{background:rgba(248,245,238,.1);border:1px solid rgba(201,162,74,.4);border-radius:14px;padding:14px 18px;color:#fff;font-weight:600;max-width:860px;font-size:16px}
+.calc-body{background:#fff;padding:30px 0 56px}
+.calc-wrap{max-width:900px}
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(11,27,51,.06);margin-bottom:20px}
+.calc-card h2{font-size:24px;margin-bottom:14px;color:var(--navy)}
+.calc-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.calc-field span{font-weight:800;color:var(--navy);font-size:16px}
+.calc-field small{color:var(--mut);font-size:14px;line-height:1.7}
+.calc-field input,.calc-field select{width:100%;min-height:48px;border:1px solid #c9c4b8;border-radius:9px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+.calc-field input[type="number"]{direction:ltr;text-align:right}
+.calc-field input:focus-visible,.calc-field select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.calc-field[hidden]{display:none}
+.calc-submit{width:100%;margin-top:4px}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn-light{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-light:hover{border-color:var(--gold)}
+.result-card{border:1px solid #cfe5d4;background:#f0f7f1;border-radius:16px;padding:18px;margin-bottom:18px}
+.result-card[hidden]{display:none}
+.result-label{font-weight:800;color:var(--navy);font-size:15px;margin-bottom:4px}
+.result-date{font-size:clamp(26px,7vw,34px);font-weight:800;color:var(--navy);line-height:1.35;margin-bottom:6px}
+.result-remaining{font-weight:800;color:#1f6b3a;font-size:18px;margin-bottom:10px}
+.result-remaining.late{color:#8f2f2f}
+.result-basis{list-style:none;padding:0;margin:0}
+.result-basis li{border-block-start:1px solid rgba(11,27,51,.12);padding:8px 0;color:var(--mut);font-size:15px;line-height:1.8}
+.result-basis li strong{color:var(--navy)}
+.result-note{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--navy);font-size:15px;font-weight:600}
+.error-box{border:1px solid #e3c3c3;background:#fdf3f3;border-radius:14px;padding:14px 16px;color:#8f2f2f;font-weight:700;margin-bottom:16px}
+.error-box[hidden]{display:none}
+.fee-table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}
+.fee-table th,.fee-table td{border-block-end:1px solid var(--line);padding:9px 6px;text-align:right}
+.fee-table th{background:var(--ivory);color:var(--navy);font-weight:800}
+.fee-table td.num-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee-caption{font-size:14px;color:var(--mut);margin:4px 0 0}
+.fee-total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;font-size:19px}
+.fee-total .amount{color:var(--gold2);font-variant-numeric:tabular-nums}
+.calc-details{border-block:1px solid var(--line);margin:16px 0;padding:4px 0}
+.calc-details summary{min-height:48px;display:list-item;align-content:center;cursor:pointer;font-weight:800;color:var(--navy);line-height:1.7;padding:8px 0}
+.calc-details[open]>summary{margin-bottom:10px}
+.calc-details h3{color:var(--navy);margin:10px 0 6px;font-size:18px}
+.calc-details p{color:var(--mut);margin-bottom:8px}
+.calc-list{padding-inline-start:22px;line-height:1.9;color:var(--mut);font-size:16px}
+.calc-list li{margin-bottom:6px}
+.source-list a{text-decoration:underline;text-underline-offset:4px;color:var(--navy);font-weight:600}
+.limit-note{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.limit-note p{margin-bottom:6px}
+@media(min-width:760px){.calc-card{padding:26px}.calc-submit{width:auto;min-width:220px}.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(max-width:420px){.calc-card{padding:15px}.quick-actions .btn{flex:1 1 120px}.fee-table{font-size:13.5px}.fee-table th,.fee-table td{padding:8px 3px}}

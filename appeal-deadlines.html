@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة مواعيد الطعن والتقادم | الأستاذ عبد العزيز مصطفى بركات</title>
+<meta name="description" content="حاسبة استرشادية لآخر يوم في مواعيد الاستئناف والنقض والتماس إعادة النظر ودعوى الإلغاء والتقادم المدني، وفق نصوص القانون والمواعيد العامة للحساب.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="calculators.css?v=1">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚖</span><span>الأستاذ عبد العزيز بركات</span></a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="index.html#about">عن المكتب</a><a href="index.html#areas">مجالات العمل</a><a href="index.html#how">كيف نعمل</a><a href="index.html#lessons">دروس القانون</a><a href="inheritance-calculator.html">حاسبة المواريث</a><a class="nav-current" href="appeal-deadlines.html" aria-current="page">مواعيد الطعن</a><a href="court-fees.html">الرسوم القضائية</a><a href="index.html#contact">التواصل</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="tel:+201102029184">اتصل بنا</a>
+  </div>
+</header>
+
+<main>
+<section class="calc-hero">
+  <div class="wrap">
+    <p class="eyebrow">مواعيد الطعن والتقادم</p>
+    <h1>اعرف آخر يوم للطعن أو للتقادم</h1>
+    <p class="lead">اختر نوع الميعاد وأدخل تاريخ بدايته. الحاسبة تجمع الميعاد القانوني مع قواعد حساب المواعيد المقررة في قانون المرافعات، وتظهر لك آخر يوم والتاريخ المتبقي.</p>
+    <p class="legal-disclaimer">الحاسبة أداة مساعدة لحساب الميعاد. المسؤولية عن صحة التاريخ المدخل على من يستخدمها، والنتيجة استرشادية ولا تغني عن رأي محام، ولا تحدد ما إذا كان الطعن جائزا من عدمه.</p>
+  </div>
+</section>
+
+<section class="calc-body">
+  <div class="wrap calc-wrap">
+    <form id="deadline-form" novalidate>
+      <section class="calc-card" aria-labelledby="input-title">
+        <h2 id="input-title">بيانات الميعاد</h2>
+        <div class="calc-field">
+          <label for="kind"><span>نوع الميعاد</span></label>
+          <select id="kind" name="kind">
+            <optgroup label="الطعن في الأحكام المدنية والتجارية">
+              <option value="appeal-civil" selected>استئناف حكم مدني أو تجاري</option>
+              <option value="appeal-urgent">استئناف في المواد المستعجلة</option>
+              <option value="appeal-pg">استئناف يرفعه النائب العام</option>
+              <option value="cassation">طعن بالنقض</option>
+              <option value="reconsider">التماس إعادة النظر</option>
+            </optgroup>
+            <optgroup label="القضاء الإداري">
+              <option value="admin-annul">دعوى إلغاء قرار إداري أمام مجلس الدولة</option>
+            </optgroup>
+            <optgroup label="التقادم المدني">
+              <option value="presc-general">تقادم حق مدني (المدة الأصلية)</option>
+              <option value="presc-periodic">تقادم حق دوري متجدد</option>
+              <option value="presc-prof">تقادم حقوق مهنية</option>
+            </optgroup>
+          </select>
+          <small id="kind-hint">الميعاد أربعون يوما من تاريخ صدور الحكم (م227 مرافعات)، ويبدأ من تاريخ الإعلان في حالات التخلف عن الحضور (م213).</small>
+        </div>
+
+        <div class="calc-field">
+          <label for="event-date"><span id="date-label">تاريخ صدور الحكم</span></label>
+          <input type="date" id="event-date" name="event-date" required>
+          <small id="date-hint">لا يحسب يوم الصدور نفسه، ويبدأ الحساب من اليوم التالي (م15 مرافعات).</small>
+        </div>
+
+        <div class="calc-field" id="start-field" hidden>
+          <label for="start-basis"><span>بداية الميعاد</span></label>
+          <select id="start-basis" name="start-basis">
+            <option value="judgment" selected>من تاريخ صدور الحكم</option>
+            <option value="service">من تاريخ إعلان الحكم (تخلف عن الحضور في جميع الجلسات)</option>
+          </select>
+          <small>إذا تخلف المحكوم عليه عن الحضور في جميع الجلسات ولم يقدم مذكرة بدفاعه، يبدأ الميعاد من إعلان الحكم إليه (م213 مرافعات).</small>
+        </div>
+
+        <div class="calc-field" id="domicile-field">
+          <label for="domicile"><span>موطن المحكوم عليه</span></label>
+          <select id="domicile" name="domicile">
+            <option value="egypt" selected>داخل مصر</option>
+            <option value="border">مناطق الحدود</option>
+            <option value="abroad">خارج مصر</option>
+          </select>
+          <small>يضاف ميعاد مسافة: يوم لكل خمسين كيلومترا بحد أقصى أربعة أيام، وخمسة عشر يوما لمن يقع موطنه في مناطق الحدود، وستون يوما لمن يقع موطنه في الخارج (م16 و17 مرافعات).</small>
+        </div>
+
+        <button class="btn btn-gold calc-submit" type="submit">احسب آخر يوم</button>
+      </section>
+    </form>
+
+    <div class="error-box" id="error-box" hidden role="alert"></div>
+
+    <section class="result-card" id="result" hidden aria-live="polite" aria-labelledby="result-title">
+      <p class="result-label" id="result-title">آخر يوم محسوب</p>
+      <p class="result-date" id="result-date"></p>
+      <p class="result-remaining" id="result-remaining"></p>
+      <ul class="result-basis" id="result-basis"></ul>
+      <div class="result-note" id="result-note"></div>
+    </section>
+
+    <details class="calc-details info-details">
+      <summary>كيف تُحسب المواعيد؟</summary>
+      <h3>قواعد الحساب</h3>
+      <ul class="calc-list">
+        <li>لا يحسب يوم الإعلان أو يوم حدوث الأمر الذي يبدأ منه الميعاد، ويبدأ الحساب من اليوم التالي (م15 مرافعات).</li>
+        <li>إذا صادف آخر الميعاد عطلة رسمية امتد إلى أول يوم عمل بعدها (م18 مرافعات). الحاسبة تمتد تلقائيا عن يومي الجمعة والسبت، ولا تعرف الأعياد الرسمية والمتغيرات، فتحقق من التقويم الرسمي.</li>
+        <li>ميعاد المسافة يضاف إلى الميعاد الأصلي ولا يدخل في حساب الميعاد المقرر للطعن بالنقض أو لدعوى الإلغاء، لأن لكل منهما قواعده الخاصة.</li>
+        <li>في التقادم تحسب المدة بالأيام ولا يحسب اليوم الأول وتكمل بانقضاء آخر يوم منها (م380 مدني).</li>
+      </ul>
+      <h3>ما لا تحسبه الحاسبة</h3>
+      <ul class="calc-list">
+        <li>لا تحدد ما إذا كان الطعن جائزا: النصاب القيمي وشروط الطعن وأحكام عدم القبول تحتاج مراجعة الأوراق.</li>
+        <li>لا تحسب أثر التظلم الإداري أو المطالبة القضائية على قطع الميعاد، ولا حالات وقف التقادم أو انقطاعه.</li>
+        <li>لا تعرف الأعياد الرسمية ولا قرارات تعطيل العمل، ولا تحسب مواعيد الطعون الجنائية أو طعون الأحوال الشخصية ذات القواعد الخاصة.</li>
+      </ul>
+    </details>
+
+    <details class="calc-details info-details">
+      <summary>المصادر وحدود الاستخدام</summary>
+      <h3>المصادر</h3>
+      <ul class="calc-list source-list">
+        <li><a href="https://alhasswalawfirm.com/law-library/law-13-1968" target="_blank" rel="noopener">قانون المرافعات المدنية والتجارية 13 لسنة 1968: المواد 15 و16 و17 و18 و213 و227 و242</a></li>
+        <li><a href="https://fahmqanon.com/laws/13-1968/227" target="_blank" rel="noopener">المادة 227: ميعاد الاستئناف أربعون يوما، وخمسة عشر في المستعجل، وستون للنائب العام</a></li>
+        <li><a href="https://fahmqanon.com/laws/13-1968/213" target="_blank" rel="noopener">المادة 213: بداية ميعاد الطعن من صدور الحكم أو من إعلانه</a></li>
+        <li><a href="https://alhasswalawfirm.com/law-library/law-57-1959" target="_blank" rel="noopener">قانون حالات وإجراءات الطعن أمام محكمة النقض 57 لسنة 1959، والمادة 5 المعدلة بالقانون 106 لسنة 1962</a></li>
+        <li><a href="https://fahmqanon.com/laws/47-1972/24" target="_blank" rel="noopener">المادة 24 من قانون مجلس الدولة 47 لسنة 1972: ميعاد دعوى الإلغاء</a></li>
+        <li><a href="https://alhasswalawfirm.com/law-library/law-131-1948" target="_blank" rel="noopener">القانون المدني 131 لسنة 1948: المواد 374 و375 و376 و380 و383</a></li>
+        <li><a href="https://mediadr.sis.gov.eg/bitstream/handle/123456789/70199/OG27_20240710_2491.pdf?sequence=2&amp;isAllowed=y" target="_blank" rel="noopener">الجريدة الرسمية، العدد 27 مكرر (د) في 10 يوليو 2024، ص7: القانون 157 لسنة 2024 بتعديل قانون المرافعات (نسخة الهيئة العامة للاستعلامات)</a></li>
+        <li><a href="https://elpai.idsc.gov.eg/" target="_blank" rel="noopener">البوابة القانونية للتشريعات المصرية، مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء</a></li>
+      </ul>
+      <div class="limit-note">
+        <h3>حدود الاستخدام</h3>
+        <p>آخر تعديل قانوني على قانون المرافعات رصدته الحاسبة هو القانون 157 لسنة 2024، المنشور في الجريدة الرسمية العدد 27 مكرر (د) في 10 يوليو 2024 والعامل من أول أكتوبر 2024، وهو يعدل النصاب القيمي في المواد 41 و42 و43 و47 و248 و480، ولا يمس المواد التي تحدد مدد الطعن.</p>
+        <p>نصوص المواد محسوبة على النسخ المتاحة للاطلاع العام. البوابة القانونية الرسمية للتشريعات تعرض النصوص الكاملة للمشتركين، ومراجعة اكتمال التعديلات والمراجعة القانونية النهائية ما زالت جارية، لذلك لا تعتمد النتيجة لاتخاذ إجراء قبل مراجعة محام.</p>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">الأستاذ عبد العزيز مصطفى بركات</p>
+    <p class="foot-small">المحتوى للتوعية العامة ولا يغني عن استشارة قانونية متخصصة.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201102029184" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm4.6 12.3c-.2.6-1.1 1.1-1.6 1.1-.4.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+<script src="appeal-deadlines.js" defer></script>
+</body>
+</html>

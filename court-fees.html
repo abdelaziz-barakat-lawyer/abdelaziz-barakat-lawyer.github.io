@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة الرسوم القضائية | الأستاذ عبد العزيز مصطفى بركات</title>
+<meta name="description" content="حاسبة استرشادية للرسم النسبي والثابت في الدعاوى والاستئنافات والطعن بالنقض، وفق قانون الرسوم القضائية 90 لسنة 1944 وتعديلاته.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="calculators.css?v=1">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚖</span><span>الأستاذ عبد العزيز بركات</span></a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="index.html#about">عن المكتب</a><a href="index.html#areas">مجالات العمل</a><a href="index.html#how">كيف نعمل</a><a href="index.html#lessons">دروس القانون</a><a href="inheritance-calculator.html">حاسبة المواريث</a><a href="appeal-deadlines.html">مواعيد الطعن</a><a class="nav-current" href="court-fees.html" aria-current="page">الرسوم القضائية</a><a href="index.html#contact">التواصل</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="tel:+201102029184">اتصل بنا</a>
+  </div>
+</header>
+
+<main>
+<section class="calc-hero">
+  <div class="wrap">
+    <p class="eyebrow">الرسوم القضائية</p>
+    <h1>اعرف الرسم التقديري لدعواك</h1>
+    <p class="lead">احسب الرسم النسبي على قيمة الدعوى أو الاستئناف، أو الرسم الثابت للدعاوى مجهولة القيمة والطعن بالنقض، وفق قانون الرسوم القضائية 90 لسنة 1944 وتعديلاته.</p>
+    <p class="legal-disclaimer">الحاسبة أداة مساعدة لتقدير الرسم القانوني. المسؤولية عن صحة القيمة المدخلة على من يستخدمها، والنتيجة استرشادية ولا تغني عن مراجعة قلم الكتاب أو رأي محام.</p>
+  </div>
+</section>
+
+<section class="calc-body">
+  <div class="wrap calc-wrap">
+    <form id="fees-form" novalidate>
+      <section class="calc-card" aria-labelledby="input-title">
+        <h2 id="input-title">بيانات الطلب</h2>
+        <div class="calc-field">
+          <label for="claim-type"><span>نوع الطلب</span></label>
+          <select id="claim-type" name="claim-type">
+            <optgroup label="دعاوى">
+              <option value="claim-value" selected>دعوى معلومة القيمة</option>
+              <option value="claim-partition">دعوى قسمة بين شركاء</option>
+              <option value="claim-unknown-partial">دعوى مجهولة القيمة أمام المحكمة الجزئية</option>
+              <option value="claim-unknown-total">دعوى مجهولة القيمة أمام المحكمة الابتدائية</option>
+              <option value="urgent-unknown">منازعة مجهولة القيمة أمام القضاء المستعجل</option>
+            </optgroup>
+            <optgroup label="طعون">
+              <option value="appeal-value">استئناف معلوم القيمة</option>
+              <option value="appeal-unknown-partial">استئناف مجهول القيمة أمام المحكمة الابتدائية</option>
+              <option value="appeal-unknown-urgent">استئناف مجهول القيمة عن حكم مستعجل</option>
+              <option value="appeal-unknown-high">استئناف مجهول القيمة أمام محكمة الاستئناف</option>
+              <option value="cassation">طعن بالنقض</option>
+              <option value="cassation-stay">طلب وقف تنفيذ أمام محكمة النقض</option>
+            </optgroup>
+          </select>
+          <small id="type-hint">الرسم النسبي على قيمة الدعوى حسب فئات المادة 1، بحد أقصى مقرر في المادة 9.</small>
+        </div>
+
+        <div class="calc-field" id="value-field">
+          <label for="claim-value"><span>قيمة الدعوى أو الطلب (بالجنيه)</span></label>
+          <input type="number" id="claim-value" name="claim-value" inputmode="decimal" min="1" step="0.01" placeholder="مثال: 50000">
+          <small>القيمة هي ما يطلبه المدعي في صحيفة الدعوى، أو القيمة المرفوع بها الاستئناف.</small>
+        </div>
+
+        <button class="btn btn-gold calc-submit" type="submit">احسب الرسم</button>
+      </section>
+    </form>
+
+    <div class="error-box" id="error-box" hidden role="alert"></div>
+
+    <section class="result-card" id="result" hidden aria-live="polite" aria-labelledby="result-title">
+      <p class="result-label" id="result-title">الرسم التقديري</p>
+      <div id="result-body"></div>
+      <div class="result-note" id="result-note"></div>
+    </section>
+
+    <details class="calc-details info-details">
+      <summary>كيف يُحسب الرسم النسبي؟</summary>
+      <h3>فئات المادة 1</h3>
+      <table class="fee-table">
+        <thead><tr><th>الشريحة</th><th>النسبة</th></tr></thead>
+        <tbody>
+          <tr><td>حتى 250 جنيها</td><td class="num-cell">2%</td></tr>
+          <tr><td>ما زاد على 250 حتى 2000 جنيه</td><td class="num-cell">3%</td></tr>
+          <tr><td>ما زاد على 2000 حتى 4000 جنيه</td><td class="num-cell">4%</td></tr>
+          <tr><td>ما زاد على 4000 جنيه</td><td class="num-cell">5%</td></tr>
+        </tbody>
+      </table>
+      <h3>سقف المادة 9 بعد تعديل 2009</h3>
+      <table class="fee-table">
+        <thead><tr><th>قيمة الدعوى</th><th>أقصى رسم نسبي</th></tr></thead>
+        <tbody>
+          <tr><td>حتى 40 ألف جنيه</td><td class="num-cell">1000 جنيه</td></tr>
+          <tr><td>أكثر من 40 ألفا حتى 100 ألف</td><td class="num-cell">2000 جنيه</td></tr>
+          <tr><td>أكثر من 100 ألف حتى مليون</td><td class="num-cell">5000 جنيه</td></tr>
+          <tr><td>أكثر من مليون جنيه</td><td class="num-cell">10000 جنيه</td></tr>
+        </tbody>
+      </table>
+      <ul class="calc-list">
+        <li>يُسوى الرسم في جميع الأحوال على أساس ما حكم به (المادة 9).</li>
+        <li>تحصل الرسوم عند تقديم صحيفة الدعوى أو الطعن، ولا يقبل قلم الكتاب الصحيفة دون سداد الرسم كاملا (المادتان 10 و13).</li>
+        <li>تخفض الرسوم إلى النصف في دعاوى القسمة بين الشركاء (المادة 6)، وتطبق الحاسبة التخفيض بعد سقف المادة 9.</li>
+      </ul>
+    </details>
+
+    <details class="calc-details info-details">
+      <summary>المصادر وحدود الاستخدام</summary>
+      <h3>المصادر</h3>
+      <ul class="calc-list source-list">
+        <li><a href="https://alhasswalawfirm.com/law-library/law-90-1944" target="_blank" rel="noopener">قانون الرسوم القضائية ورسوم التوثيق في المواد المدنية 90 لسنة 1944: المواد 1 و3 و4 و6 و9 و10 و13</a></li>
+        <li><a href="https://lawyeregypt.net/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-126-%d9%84%d8%b3%d9%86%d8%a9-2009-%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d9%82%d8%b6%d8%a7%d8%a6%d9%8a%d8%a9/" target="_blank" rel="noopener">القانون 126 لسنة 2009: النص المعدل للمواد 1 و3 و4 و9 (الرسوم الثابتة والسقوف)</a></li>
+        <li><a href="https://www.manshurat.org/node/27814" target="_blank" rel="noopener">نشرة القانون 126 لسنة 2009 في الجريدة الرسمية، 31 مايو 2009</a></li>
+        <li><a href="https://elpai.idsc.gov.eg/" target="_blank" rel="noopener">البوابة القانونية للتشريعات المصرية، مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء</a></li>
+      </ul>
+      <div class="limit-note">
+        <h3>حدود الاستخدام</h3>
+        <p>الحاسبة تحسب الرسم القانوني وحده. لا تشمل الرسوم الخدمية والمميكنة التي تفرضها المحاكم بقراراتها وتتغير من محكمة لأخرى، ولا رسوم الإعلان والصور والتنفيذ والشهر العقاري، ولا الرسوم الإضافية المقررة لقوانين خاصة.</p>
+        <p>آخر تعديل تشريعي رصدته الحاسبة لقانون الرسوم هو القانون 126 لسنة 2009. الزيادات المطبقة حاليا على رسوم الخدمات المميكنة صادرة بقرارات من المحاكم وليست تعديلا تشريعيا، ولا تدخل في الحساب.</p>
+        <p>الرسم الذي يظهر في إيصال قلم الكتاب قد يزيد على هذا التقدير. مراجعة اكتمال التعديلات اللاحقة والمراجعة القانونية النهائية ما زالت جارية، لذلك لا تعتمد النتيجة للسداد قبل مراجعة قلم الكتاب أو محام.</p>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">الأستاذ عبد العزيز مصطفى بركات</p>
+    <p class="foot-small">المحتوى للتوعية العامة ولا يغني عن استشارة قانونية متخصصة.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/201102029184" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm4.6 12.3c-.2.6-1.1 1.1-1.6 1.1-.4.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+<script src="court-fees.js" defer></script>
+</body>
+</html>
