@@ -36,6 +36,11 @@
 .fee-caption{font-size:14px;color:var(--mut);margin:4px 0 0}
 .fee-total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;font-size:19px}
 .fee-total .amount{color:var(--gold2);font-variant-numeric:tabular-nums}
+.fee-fund{margin-top:12px;border:1px solid rgba(11,27,51,.15);border-radius:12px;background:#fff;padding:12px 14px}
+.fee-fund-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:15px;color:var(--navy);font-weight:700;line-height:1.7}
+.fee-fund-row.sum{border-block-start:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:17px;font-weight:800}
+.fee-fund-row .num-cell{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fee-fund-src{font-size:13.5px;color:var(--mut);line-height:1.8;margin-top:8px}
 .calc-details{border-block:1px solid var(--line);margin:16px 0;padding:4px 0}
 .calc-details summary{min-height:48px;display:list-item;align-content:center;cursor:pointer;font-weight:800;color:var(--navy);line-height:1.7;padding:8px 0}
 .calc-details[open]>summary{margin-bottom:10px}

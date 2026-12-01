@@ -66,6 +66,16 @@
 
   function money(n) { return nf.format(Math.round(n * 100) / 100) + ' جنيه'; }
 
+  var FUND_SRC = 'رسم خاص لصندوق الخدمات الصحية والاجتماعية لأعضاء الهيئات القضائية يعادل نصف الرسم الأصلي (المادة الأولى مكرر من القانون 36 لسنة 1975 المعدل بالقانون 7 لسنة 1985). المصدر نسخة تجميعية غير رسمية، ويُراجع قلم الكتاب للتأكيد.';
+
+  function fundBlock(total) {
+    var fund = total / 2;
+    return '<div class="fee-fund">' +
+      '<div class="fee-fund-row"><span>الرسم الخاص للصندوق (نصف الرسم الأصلي)</span><span class="num-cell">' + money(fund) + '</span></div>' +
+      '<div class="fee-fund-row sum"><span>الرسم ومعه الرسم الخاص، قبل الرسوم الخدمية والمميكنة</span><span class="num-cell">' + money(total + fund) + '</span></div>' +
+      '</div><p class="fee-fund-src">' + FUND_SRC + '</p>';
+  }
+
   function calculate(ev) {
     if (ev) ev.preventDefault();
     clearError();
@@ -74,8 +84,8 @@
     if (cfg.kind === 'fixed') {
       resultBody.innerHTML = '<p class="result-date">' + money(cfg.amount) + '</p>' +
         '<ul class="result-basis"><li><strong>' + cfg.label + '</strong> — رسم ثابت.</li>' +
-        '<li>' + cfg.ref + '.</li></ul>';
-      resultNote.textContent = 'هذا الرسم القانوني وحده. تفرض المحاكم رسوما خدمية ومميكنة إضافية بقراراتها، ولا تشملها الحاسبة.';
+        '<li>' + cfg.ref + '.</li></ul>' + fundBlock(cfg.amount);
+      resultNote.textContent = 'هذا هو الرسم القانوني الأصلي، ويضاف إليه الرسم الخاص للصندوق. تفرض المحاكم رسوما خدمية ومميكنة إضافية بقراراتها، ولا تشملها الحاسبة.';
       result.hidden = false;
       result.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -105,9 +115,10 @@
       html += '<p class="result-label">بعد تخفيض القسمة إلى النصف (م6)</p>';
     }
     html += '<div class="fee-total"><span>الإجمالي</span><span class="amount">' + money(total) + '</span></div>';
+    html += fundBlock(total);
 
     resultBody.innerHTML = html;
-    resultNote.textContent = 'الرسم يحصل عند تقديم الصحيفة (م10)، ويسوى على أساس ما حكم به (م9). لا تشمل الحاسبة الرسوم الخدمية والمميكنة ولا رسوم الإعلان والصور والتنفيذ.';
+    resultNote.textContent = 'يحصل ربع الرسوم النسبية ونصف الرسوم الثابتة عند تقديم إعلان الدعوى، والباقي عند قيدها في الجدول (م10)، ويسوى الرسم على أساس ما حكم به (م9). لا تشمل الحاسبة الرسوم الخدمية والمميكنة ولا رسوم الإعلان والصور والتنفيذ.';
     result.hidden = false;
     result.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
