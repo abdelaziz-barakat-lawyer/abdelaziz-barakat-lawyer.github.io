@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdelaziz-barakat-lawyer.github.io/sitemap.xml
