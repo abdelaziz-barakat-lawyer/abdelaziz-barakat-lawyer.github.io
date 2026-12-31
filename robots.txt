@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://abdelaziz-barakat-lawyer.github.io/sitemap.xml
-Sitemap: https://abdelaziz-barakat-lawyer.github.io/sitemap-all.xml
